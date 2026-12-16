@@ -20,6 +20,6 @@ primary_region = 'iad'
   min_machines_running = 0
 
 [[vm]]
-  memory = '256mb'
-  cpu_kind = 'shared'
+  memory = "512mb"
+  cpu_kind = "shared"
   cpus = 1
