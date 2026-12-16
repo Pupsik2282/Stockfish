@@ -1,0 +1,15 @@
+app = "my-stockfish-api"  # Ваше уникальное имя приложения
+primary_region = "ams"    # Регион (например, Амстердам)
+
+[build]
+  dockerfile = "Dockerfile"  # Указываем, что сборка идёт через Docker
+
+[env]
+  STOCKFISH_PATH = "/usr/games/stockfish"  # Путь к бинарнику, установленному через apt
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"  # Останавливать при неактивности (экономия)
+  auto_start_machines = true
+  min_machines_running = 0     # 0 — полностью останавливать, когда нет запросов
