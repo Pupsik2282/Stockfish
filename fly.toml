@@ -20,6 +20,6 @@ primary_region = 'iad'
   min_machines_running = 0
 
 [[vm]]
-  memory = "512mb"
+  memory = "1gb"  # Рекомендуется 1gb, минимум 512mb
   cpu_kind = "shared"
   cpus = 1
