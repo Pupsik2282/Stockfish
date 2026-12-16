@@ -21,6 +21,9 @@ async def lifespan(app: FastAPI):
     global engine
     transport, engine = await chess.engine.popen_uci(STOCKFISH_PATH)
 
+    transport, engine = await chess.engine.popen_uci(STOCKFISH_PATH)
+    await engine.configure({"Threads": 1, "Hash": 8})
+
     # Настройки под ограниченные ресурсы Fly.io (256 MB RAM)
     await engine.configure({"Threads": 1, "Hash": 32})
 
