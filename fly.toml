@@ -1,15 +1,25 @@
-app = "my-stockfish-api"  # Ваше уникальное имя приложения
-primary_region = "ams"    # Регион (например, Амстердам)
+# fly.toml app configuration file generated for stockfish on 2026-12-16T09:28:45Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'stockfish'
+primary_region = 'iad'
 
 [build]
-  dockerfile = "Dockerfile"  # Указываем, что сборка идёт через Docker
+  dockerfile = 'Dockerfile'
 
 [env]
-  STOCKFISH_PATH = "/usr/games/stockfish"  # Путь к бинарнику, установленному через apt
+  STOCKFISH_PATH = '/usr/games/stockfish'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"  # Останавливать при неактивности (экономия)
+  auto_stop_machines = 'stop'
   auto_start_machines = true
-  min_machines_running = 0     # 0 — полностью останавливать, когда нет запросов
+  min_machines_running = 0
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
